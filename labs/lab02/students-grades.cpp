@@ -17,8 +17,27 @@ void printStudentData(const int studentID[], const double studentScore[], const 
 int main() {
     const int MAX_STUDENTS{10};
     //task 1 Declare arrays to store student IDs, scores, and grades
+    int studentId[MAX_STUDENTS];
+    double scores [MAX_STUDENTS];
+    string grades [MAX_STUDENTS];
+    int num_student;
     
     //task 2 Get the number of students from the user, ensuring it is within the valid range
+    num_student = stoi(input("Please enter number of students (1-10): "));
+    while (num_student < 1 || num_student > MAX_STUDENTS )
+    {
+        cout << "invalid range"<< endl;
+        num_student = stoi(input("Please enter number of students (1-10): "));
+
+        
+    }
+
+    readStudentData(studentId, scores, num_student);
+
+    assignGrades(scores, grades, num_student);
+
+    printStudentData(studentId, scores, grades, num_student);
+    
     // if it is not within the valid range, prompt the user again
     
     //task 3 Use function to read student data from the user
@@ -44,16 +63,41 @@ void readStudentData(int studentID[], double studentScore[], int numStudents) {
     // Function to read student data from the user
     // Loop through each student and get their ID and score
     // task 6
+    for (int i = 0; i < numStudents; i++) {
+        cout << "\nStudent #" << (i + 1) << endl;
+        studentID[i] = stoi(input("Enter student ID: "));
+        studentScore[i] = stod(input("Enter student score: "));
+    }
     
 }
 void assignGrades(const double studentScore[], string studentGrade[], int numStudents) {
     // Function to assign grades to students based on their scores
     // Loop through each student and assign a grade based on their score
     // task 7
+    for (int i = 0; i < numStudents; i++) {
+        if (studentScore[i] >= 80) {
+            studentGrade[i] = "A";
+        } else if (studentScore[i] >= 70) {
+            studentGrade[i] = "B";
+        } else if (studentScore[i] >= 60) {
+            studentGrade[i] = "C";
+        } else if (studentScore[i] >= 50) {
+            studentGrade[i] = "D";
+        } else {
+            studentGrade[i] = "F";
+        }
+    }
     
 }
 void printStudentData(const int studentID[], const double studentScore[], const string studentGrade[], int numStudents) {
     // Function to print student data in a tabular format
     // task 8
+    
+    for (int i = 0; i < numStudents; i++) {
+        cout << "\n"<< "Student ID " << studentID[i] << " Score " <<studentScore[i]<< " Grade " << studentGrade[i]<< endl;
+        
+        
+    }
+    cout << endl;
     
 }
