@@ -11,8 +11,25 @@ int main() {
     // Number of rows in the pyramid 
     // task 1 Get the number of rows from the user
     int rows {};
-    // task 2 Print the pyramid of stars based on the number of rows
+    cout << "Enter rows ";
+    cin >> rows;
 
+    // task 2 Print the pyramid of stars based on the number of rows
+    for (int i = 1; i <= rows; i++) {
+        
+        for (int j = 1; j <= rows - i; j++) {
+            cout << " ";
+        }
+
+        
+        for (int k = 1; k <= 2 * i - 1; k++) {
+            cout << "*";
+        }
+
+        
+        cout << endl;
+    }
+   
     /* algorithms:
         1. Loop through each row from 1 to the number of rows.
         2. For each row, print spaces before the asterisks. 
